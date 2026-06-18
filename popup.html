@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Hunter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+ 
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button class="btn btn-primary  .spin " id="btn-scan">
+      <span id="scan-icon" class="spin"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw-icon lucide-refresh-cw"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span> Scanner
+    </button>
+    <button class="btn btn-ghost" id="btn-dl-all-top" disabled>
+     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download-icon lucide-download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+      
+      Tout télécharger
+    </button>
+    <button class="btn btn-danger" id="btn-clear" style="margin-left:auto">
+      ✕ Vider
+    </button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" class="search-input" id="search" placeholder="Rechercher…" />
+    </div> 
+  </div>
+
+  <!-- Bulk bar -->
+  <div class="bulk-bar" id="bulk-bar">
+    <span id="bulk-label">0 sélectionnés</span>
+    <button class="btn-dl-all" id="btn-bulk-dl">⬇ Télécharger la sélection</button>
+  </div>
+
+  <!-- List -->
+  <div class="list-wrap" id="list">
+    <div class="empty" id="empty-state">
+      <div class="empty-icon"><svg xmlns="http://www.w3.org/2000/svg" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-headphone-off-icon lucide-headphone-off"><path d="M21 14h-1.343"/><path d="M9.128 3.47A9 9 0 0 1 21 12v3.343"/><path d="m2 2 20 20"/><path d="M20.414 20.414A2 2 0 0 1 19 21h-1a2 2 0 0 1-2-2v-3"/><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 2.636-6.364"/></svg></div>
+      <h2>Aucun audio détecté</h2>
+      <a href="/https://wavs.com/" class=""><svg width="78" height="24" viewBox="0 0 78 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="w-14" height="w-14" ><g clip-path="url(#clip0_14793_515)"><path fill-rule="evenodd" clip-rule="evenodd" d="M75.119 0.790244V2.72898H75.5201V1.99668H75.7418L76.2802 2.72898H76.7341L76.1641 1.944C76.2978 1.90537 76.3981 1.85444 76.4649 1.79122C76.5318 1.728 76.5758 1.66127 76.5969 1.59102C76.618 1.51727 76.6285 1.45405 76.6285 1.40137C76.6285 1.22927 76.5916 1.10107 76.5177 1.01678C76.4438 0.928976 76.3382 0.869268 76.201 0.837659C76.0673 0.806049 75.9037 0.790244 75.7101 0.790244H75.119ZM75.7999 1.69112H75.5201V1.11161H75.7735C75.9072 1.11161 76.0163 1.13093 76.1007 1.16956C76.1852 1.2082 76.2274 1.28722 76.2274 1.40663C76.2274 1.49795 76.194 1.5682 76.1271 1.61737C76.0602 1.66654 75.9512 1.69112 75.7999 1.69112Z" fill="currentColor"></path> <path fill-rule="evenodd" clip-rule="evenodd" d="M75.119 3.50341C75.3407 3.59824 75.5782 3.64566 75.8315 3.64566C76.0849 3.64566 76.3206 3.59824 76.5388 3.50341C76.7605 3.40859 76.954 3.27863 77.1194 3.11356C77.2883 2.94498 77.4203 2.75181 77.5153 2.53405C77.6103 2.31278 77.6578 2.07746 77.6578 1.8281C77.6578 1.57522 77.6103 1.33815 77.5153 1.11688C77.4203 0.89561 77.2883 0.702439 77.1194 0.537366C76.954 0.368781 76.7605 0.237073 76.5388 0.142244C76.3206 0.0474146 76.0849 0 75.8315 0C75.5782 0 75.3407 0.0474146 75.119 0.142244C74.9008 0.237073 74.7073 0.368781 74.5384 0.537366C74.373 0.702439 74.2428 0.89561 74.1478 1.11688C74.0528 1.33815 74.0053 1.57522 74.0053 1.8281C74.0053 2.07746 74.0528 2.31278 74.1478 2.53405C74.2428 2.75181 74.373 2.94498 74.5384 3.11356C74.7073 3.27863 74.9008 3.40859 75.119 3.50341ZM76.4121 3.20839C76.2327 3.28566 76.0391 3.32429 75.8315 3.32429C75.6239 3.32429 75.4286 3.28566 75.2456 3.20839C75.0662 3.13112 74.9078 3.024 74.7706 2.88702C74.6334 2.74654 74.5261 2.58673 74.4486 2.40761C74.3712 2.22498 74.3325 2.03181 74.3325 1.8281C74.3325 1.62088 74.3712 1.42771 74.4486 1.24859C74.5261 1.06595 74.6334 0.906146 74.7706 0.769171C74.9078 0.628683 75.0662 0.519805 75.2456 0.442537C75.4286 0.361756 75.6239 0.321366 75.8315 0.321366C76.0391 0.321366 76.2327 0.361756 76.4121 0.442537C76.5951 0.519805 76.7552 0.628683 76.8924 0.769171C77.0297 0.906146 77.137 1.06595 77.2144 1.24859C77.2918 1.42771 77.3305 1.62088 77.3305 1.8281C77.3305 2.03181 77.2918 2.22498 77.2144 2.40761C77.137 2.58673 77.0297 2.74654 76.8924 2.88702C76.7552 3.024 76.5951 3.13112 76.4121 3.20839Z" fill="currentColor"></path> <path d="M74.1223 7.57084C74.5974 3.24487 71.0856 0.655723 66.0555 0.655723C65.1734 0.653463 64.2931 0.737768 63.4275 0.907407L58.0695 11.1496C59.2244 12.71 61.1919 13.5441 62.9182 14.2759C64.7675 15.0599 66.3399 15.7266 66.3399 17.0429C66.3399 18.0852 65.486 18.6221 64.3166 18.6221C62.7959 18.6221 62.1015 17.7697 62.2276 16.3483H55.6788C55.1403 21.1475 58.8748 23.4849 64.1876 23.4849C69.7262 23.4849 73.0462 20.4851 73.0462 16.506C73.0462 12.6639 69.7912 11.1473 67.1459 9.9147C65.3351 9.07097 63.8099 8.36033 63.8099 7.12795C63.8099 6.1179 64.601 5.51796 65.7083 5.51796C66.9733 5.51796 67.6694 6.30651 67.4489 7.57084H74.1223Z" fill="currentColor"></path> <path d="M38.2452 1.0041H44.8553L47.0714 17.045L54.9489 1.0041H61.5614L49.9182 23.2649H42.0097L38.2452 1.0041Z" fill="currentColor"></path> <path d="M35.5924 1.0041H36.6577L40.3926 23.2649H34.2842L33.7167 19.6335H25.8062L25.7621 19.6296L28.2383 14.929H32.9885L31.918 7.94156L35.5924 1.0041Z" fill="currentColor"></path> <path d="M0 1.0041H6.70624L6.64302 16.2236L12.8108 1.0041H19.6131L20.2992 15.2904L27.4452 1.0041H33.8644L22.0768 23.2649H15.3119L14.6463 9.59299L9.07902 23.2649H1.45437L0 1.0041Z" fill="currentColor"></path></g> <defs><clipPath id="clip0_14793_515"><rect width="78" height="24" fill="white"></rect></clipPath></defs></svg></a>
+      <p>Cliquez sur <strong>Scanner</strong> pour analyser la page,<br>ou lancez la lecture d'un audio sur le site.</p>
+    </div>
+  </div>
+
+  <!-- Status bar -->
+  <div class="status-bar">
+    <div class="status-text">
+      <span id="status-text">En attente</span>
+    </div>
+    <span class="status-count" id="status-count">0 fichier(s)</span>
+  </div>
+
+  <script src="src/popup.js"></script>
+</body>
+</html>
